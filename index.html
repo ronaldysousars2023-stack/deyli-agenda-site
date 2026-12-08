@@ -1001,6 +1001,7 @@
           }
           if (b.id != null && (b.status === "pending" || b.status === "confirmed")) {
             addAction("Concluir", "act-complete", function (btn) { changeStatus(b, "complete", btn); });
+                  addAction("Excluir", "act-cancel", function (btn) { if (!confirm("Excluir este agendamento?")) return; btn.disabled = true; fetchJSON(API_BASE + "/api/bookings/" + encodeURIComponent(b.id), { method: "DELETE" }).then(function () { loadAgenda(); }).catch(function () { btn.disabled = false; alert("Não foi possível excluír — tente de novo."); }); });
             addAction("Cancelar", "act-cancel", function (btn) { changeStatus(b, "cancel", btn); });
           }
           var wa = clientWaLink(b.phone);
