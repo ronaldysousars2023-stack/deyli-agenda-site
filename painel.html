@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Deyli Nails - Painel da Dona</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f0e4;
+        --bg-soft: #efe6d4;
+        --card: #fffdf8;
+        --ink: #17130f;
+        --ink-soft: #5c554b;
+        --line: #ddd0ba;
+        --wine: #6e1423;
+        --wine-deep: #4d0d18;
+        --wine-soft: #f3e3dd;
+        --gold: #a98548;
+        --ok: #2e6b3e;
+        --ok-soft: #e2efe4;
+        --danger: #8c1d18;
+        --danger-soft: #f6e3e0;
+        --shadow: 0 18px 40px rgba(46, 28, 12, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14100d;
+          --bg-soft: #1d1712;
+          --card: #211a14;
+          --ink: #f1e9da;
+          --ink-soft: #b8ab97;
+          --line: #3a2f24;
+          --wine: #c4556a;
+          --wine-deep: #e08a9b;
+          --wine-soft: #33202a;
+          --gold: #c9a45f;
+          --ok: #7fc48f;
+          --ok-soft: #1d2f22;
+          --danger: #e08a80;
+          --danger-soft: #33201d;
+          --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Jost", "Segoe UI", system-ui, sans-serif;
+        font-weight: 400;
+        line-height: 1.5;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 28px 18px 56px;
+      }
+
+      /* ---------- Marca ---------- */
+      .brand {
+        text-align: center;
+        padding: 10px 0 4px;
+      }
+      .brand .wordmark {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(2rem, 7vw, 3rem);
+        letter-spacing: 0.32em;
+        text-indent: 0.32em;
+        color: var(--ink);
+        line-height: 1.1;
+      }
+      .brand .rule {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 340px;
+        margin: 12px auto 0;
+        color: var(--gold);
+      }
+      .brand .rule::before,
+      .brand .rule::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--gold);
+        opacity: 0.65;
+      }
+      .brand .rule span { font-size: 0.8rem; line-height: 1; }
+      .brand .tagline {
+        margin: 10px 0 0;
+        font-size: 0.78rem;
+        letter-spacing: 0.34em;
+        text-indent: 0.34em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      /* ---------- Tela de senha ---------- */
+      .login-card {
+        max-width: 420px;
+        margin: 44px auto 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        padding: 38px 30px 34px;
+        text-align: center;
+      }
+      .login-card h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.9rem;
+        margin: 0 0 6px;
+        color: var(--wine);
+      }
+      .login-card p.sub {
+        margin: 0 0 26px;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+      }
+      .field { text-align: left; margin-bottom: 16px; }
+      .field label {
+        display: block;
+        font-size: 0.78rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 8px;
+      }
+      .field input {
+        width: 100%;
+        min-height: 52px;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 1.15rem;
+        letter-spacing: 0.3em;
+        text-align: center;
+        outline: none;
+      }
+      .field input:focus { border-color: var(--wine); }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 12px 22px;
+        border: 1px solid transparent;
+        font-size: 0.92rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+      .btn-wine { background: var(--wine); color: #fdf6ec; width: 100%; }
+      .btn-wine:hover { background: var(--wine-deep); }
+      @media (prefers-color-scheme: dark) {
+        .btn-wine { color: #17100c; }
+        .btn-wine:hover { background: var(--wine); }
+      }
+      .btn[disabled] { opacity: 0.55; cursor: wait; }
+
+      .msg {
+        margin: 16px 0 0;
+        padding: 12px 14px;
+        font-size: 0.95rem;
+        display: none;
+      }
+      .msg.show { display: block; }
+      .msg.error { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+      .msg.info { background: var(--bg-soft); color: var(--ink-soft); border: 1px solid var(--line); }
+
+      /* ---------- Painel ---------- */
+      .panel-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin: 34px 0 6px;
+      }
+      .panel-head h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: 2rem;
+        margin: 0;
+        color: var(--ink);
+      }
+      .panel-head .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        min-height: 44px;
+        padding: 10px 18px;
+      }
+      .btn-ghost:hover { border-color: var(--wine); color: var(--wine); }
+      .btn-exit {
+        background: transparent;
+        color: var(--wine);
+        border: 1px solid var(--wine);
+        min-height: 44px;
+        padding: 10px 18px;
+      }
+      .btn-exit:hover { background: var(--wine); color: #fdf6ec; }
+      @media (prefers-color-scheme: dark) {
+        .btn-exit:hover { color: #17100c; }
+      }
+
+      .panel-msg { margin-top: 18px; }
+
+      .loading {
+        text-align: center;
+        color: var(--ink-soft);
+        padding: 48px 0;
+        font-size: 1rem;
+        letter-spacing: 0.06em;
+      }
+      .empty {
+        text-align: center;
+        padding: 54px 20px;
+        border: 1px dashed var(--line);
+        margin-top: 22px;
+        color: var(--ink-soft);
+      }
+      .empty .big {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.5rem;
+        color: var(--ink);
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      /* ---------- Dias ---------- */
+      .day { margin-top: 34px; }
+      .day-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        border-bottom: 2px solid var(--wine);
+        padding-bottom: 8px;
+      }
+      .day-head h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.55rem;
+        margin: 0;
+        text-transform: capitalize;
+      }
+      .day-head .today-tag {
+        font-family: "Jost", sans-serif;
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        background: var(--wine);
+        color: #fdf6ec;
+        padding: 3px 8px;
+        margin-left: 10px;
+        vertical-align: middle;
+      }
+      @media (prefers-color-scheme: dark) { .day-head .today-tag { color: #17100c; } }
+      .day-total {
+        font-size: 0.95rem;
+        color: var(--ink-soft);
+        white-space: nowrap;
+      }
+      .day-total strong { color: var(--wine); font-weight: 600; }
+
+      /* ---------- Agendamento ---------- */
+      .booking {
+        background: var(--card);
+        border: 1px solid var(--line);
+        box-shadow: 0 6px 18px rgba(46, 28, 12, 0.05);
+        margin-top: 14px;
+        padding: 18px 18px 16px;
+      }
+      .booking.cancelled { opacity: 0.62; }
+      .booking-top {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .booking-time {
+        flex: 0 0 auto;
+        text-align: center;
+        border-right: 1px solid var(--line);
+        padding-right: 16px;
+        min-width: 74px;
+      }
+      .booking-time .hour {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 700;
+        font-size: 1.7rem;
+        line-height: 1;
+        color: var(--wine);
+      }
+      .booking-time .dur {
+        display: block;
+        margin-top: 5px;
+        font-size: 0.75rem;
+        color: var(--ink-soft);
+        letter-spacing: 0.04em;
+      }
+      .booking-main { flex: 1 1 auto; min-width: 0; }
+      .booking-name {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.35rem;
+        line-height: 1.15;
+        margin: 0;
+      }
+      .booking-services {
+        margin: 4px 0 0;
+        color: var(--ink-soft);
+        font-size: 0.98rem;
+      }
+      .booking-meta {
+        margin: 8px 0 0;
+        font-size: 0.92rem;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+      }
+      .booking-meta .value { color: var(--ink); font-weight: 500; }
+      .badge {
+        flex: 0 0 auto;
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 600;
+        padding: 5px 10px;
+        border: 1px solid currentColor;
+      }
+      .badge.pending { color: var(--gold); background: var(--bg-soft); }
+      .badge.confirmed { color: var(--wine); background: var(--wine-soft); }
+      .badge.completed { color: var(--ok); background: var(--ok-soft); }
+      .badge.cancelled { color: var(--danger); background: var(--danger-soft); }
+
+      .booking-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .btn-sm {
+        min-height: 44px;
+        padding: 10px 16px;
+        font-size: 0.82rem;
+        flex: 1 1 auto;
+      }
+      .btn-confirm { background: var(--wine); color: #fdf6ec; }
+      .btn-confirm:hover { background: var(--wine-deep); }
+      .btn-complete { background: var(--ok); color: #fdf6ec; }
+      .btn-cancel {
+        background: transparent;
+        color: var(--danger);
+        border: 1px solid var(--danger);
+      }
+      .btn-cancel:hover { background: var(--danger-soft); }
+      .btn-wa {
+        background: transparent;
+        color: var(--ok);
+        border: 1px solid var(--ok);
+      }
+      .btn-wa:hover { background: var(--ok-soft); }
+      @media (prefers-color-scheme: dark) {
+        .btn-confirm, .btn-complete { color: #14100d; }
+      }
+
+      .hidden { display: none !important; }
+
+      @media (max-width: 520px) {
+        .wrap { padding: 20px 14px 48px; }
+        .booking-top { gap: 12px; }
+        .booking-time { padding-right: 12px; min-width: 62px; }
+        .booking-time .hour { font-size: 1.45rem; }
+        .btn-sm { flex: 1 1 40%; }
+        .day-total { white-space: normal; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="brand">
+        <div class="wordmark">DEYLI NAILS</div>
+        <div class="rule"><span>◆</span></div>
+        <p class="tagline">Studio de Unhas</p>
+      </header>
+
+      <!-- ===== Tela de senha ===== -->
+      <section id="loginView">
+        <div class="login-card">
+          <h1>Área da dona</h1>
+          <p class="sub">Acesso restrito à administração da agenda.</p>
+          <form id="loginForm" autocomplete="off">
+            <div class="field">
+              <label for="passwordInput">Senha</label>
+              <input id="passwordInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Digite sua senha" />
+            </div>
+            <button type="submit" class="btn btn-wine" id="loginButton">Entrar</button>
+            <p class="msg" id="loginMsg" role="alert"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===== Painel ===== -->
+      <section id="panelView" class="hidden">
+        <div class="panel-head">
+          <h1>Agendamentos</h1>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="refreshButton">Atualizar</button>
+            <button type="button" class="btn btn-exit" id="logoutButton">Sair</button>
+          </div>
+        </div>
+        <p class="msg panel-msg" id="panelMsg" role="alert"></p>
+        <div id="panelBody"></div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var API_BASE = "https://deyli-agenda-server.onrender.com";
+        var STORAGE_KEY = "deyliNailsOwnerPassword";
+
+        var loginView = document.getElementById("loginView");
+        var panelView = document.getElementById("panelView");
+        var loginForm = document.getElementById("loginForm");
+        var passwordInput = document.getElementById("passwordInput");
+        var loginButton = document.getElementById("loginButton");
+        var loginMsg = document.getElementById("loginMsg");
+        var panelMsg = document.getElementById("panelMsg");
+        var panelBody = document.getElementById("panelBody");
+        var refreshButton = document.getElementById("refreshButton");
+        var logoutButton = document.getElementById("logoutButton");
+
+        var money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+
+        function getPassword() {
+          try { return window.localStorage.getItem(STORAGE_KEY) || ""; } catch (e) { return ""; }
+        }
+        function savePassword(pw) {
+          try { window.localStorage.setItem(STORAGE_KEY, pw); } catch (e) {}
+        }
+        function clearPassword() {
+          try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        }
+
+        function showMsg(el, text, kind) {
+          el.textContent = text;
+          el.className = el.className.replace(/\bmsg\b/, "msg").replace(/\s*(show|error|info)\b/g, "");
+          el.classList.add("msg", "show", kind || "error");
+        }
+        function hideMsg(el) {
+          el.classList.remove("show");
+          el.textContent = "";
+        }
+
+        function api(path, options) {
+          options = options || {};
+          var headers = { "X-Owner-Password": getPassword() };
+          if (options.headers) {
+            for (var k in options.headers) headers[k] = options.headers[k];
+          }
+          return fetch(API_BASE + path, {
+            method: options.method || "GET",
+            headers: headers
+          });
+        }
+
+        /* ---------- Normalização dos dados do servidor ---------- */
+        function pick(obj, names) {
+          for (var i = 0; i < names.length; i++) {
+            if (obj[names[i]] !== undefined && obj[names[i]] !== null && obj[names[i]] !== "") return obj[names[i]];
+          }
+          return null;
+        }
+
+        function serviceList(b) {
+          var raw = pick(b, ["services", "service", "servicos"]);
+          var list = [];
+          if (Array.isArray(raw)) {
+            raw.forEach(function (s) {
+              if (typeof s === "string") list.push({ name: s, price: null });
+              else if (s && typeof s === "object") {
+                list.push({
+                  name: pick(s, ["name", "nome", "title"]) || "Serviço",
+                  price: numOrNull(pick(s, ["price", "preco", "value", "valor"]))
+                });
+              }
+            });
+          } else if (typeof raw === "string" && raw) {
+            raw.split(/[,;+]/).forEach(function (s) {
+              var t = s.trim();
+              if (t) list.push({ name: t, price: null });
+            });
+          }
+          return list;
+        }
+
+        function numOrNull(v) {
+          if (v === null || v === undefined || v === "") return null;
+          var n = typeof v === "number" ? v : parseFloat(String(v).replace(/[^\d,.-]/g, "").replace(".", "").replace(",", "."));
+          return isNaN(n) ? null : n;
+        }
+
+        function bookingTotal(b, services) {
+          var t = numOrNull(pick(b, ["total", "totalValue", "valorTotal", "price", "valor"]));
+          if (t !== null) return t;
+          var sum = 0, has = false;
+          services.forEach(function (s) { if (s.price !== null) { sum += s.price; has = true; } });
+          return has ? sum : null;
+        }
+
+        function normalize(b) {
+          var services = serviceList(b);
+          var statusRaw = String(pick(b, ["status", "situacao"]) || "pending").toLowerCase();
+          var status = "pending";
+          if (/confirm/.test(statusRaw)) status = "confirmed";
+          else if (/complet|conclu|done|finaliz/.test(statusRaw)) status = "completed";
+          else if (/cancel/.test(statusRaw)) status = "cancelled";
+          return {
+            id: pick(b, ["id", "_id"]),
+            date: String(pick(b, ["date", "data", "day"]) || ""),
+            time: String(pick(b, ["time", "hora", "horario"]) || ""),
+            name: String(pick(b, ["name", "clientName", "client_name", "cliente", "nome"]) || "Cliente"),
+            phone: String(pick(b, ["phone", "whatsapp", "telefone", "celular"]) || ""),
+            services: services,
+            total: bookingTotal(b, services),
+            durationMin: numOrNull(pick(b, ["durationMinutes", "duration", "duracao", "minutes", "minutos"])),
+            status: status
+          };
+        }
+
+        var STATUS_LABEL = {
+          pending: "Pendente",
+          confirmed: "Confirmado",
+          completed: "Concluído",
+          cancelled: "Cancelado"
+        };
+
+        /* ---------- Datas ---------- */
+        function parseDate(iso) {
+          var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+          if (!m) return null;
+          return new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+        }
+        function dateKey(d) {
+          function p(n) { return (n < 10 ? "0" : "") + n; }
+          return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+        }
+        function formatDay(iso) {
+          var d = parseDate(iso);
+          if (!d) return iso || "Sem data";
+          var s = d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+          return s.charAt(0).toUpperCase() + s.slice(1);
+        }
+        function formatTime(t) {
+          var m = /^(\d{1,2}):(\d{2})/.exec(t || "");
+          if (!m) return t || "--:--";
+          return (m[1].length === 1 ? "0" + m[1] : m[1]) + ":" + m[2];
+        }
+        function waLink(phone) {
+          var digits = String(phone || "").replace(/\D/g, "");
+          if (!digits) return null;
+          if (digits.length <= 11) digits = "55" + digits;
+          return "https://wa.me/" + digits;
+        }
+
+        /* ---------- Render ---------- */
+        function el(tag, cls, text) {
+          var e = document.createElement(tag);
+          if (cls) e.className = cls;
+          if (text !== undefined && text !== null) e.textContent = text;
+          return e;
+        }
+
+        function renderBookings(bookings) {
+          panelBody.innerHTML = "";
+          if (!bookings.length) {
+            var empty = el("div", "empty");
+            empty.appendChild(el("span", "big", "Nenhum agendamento por aqui"));
+            empty.appendChild(document.createTextNode("Quando uma cliente marcar um horário, ele aparece nesta tela."));
+            panelBody.appendChild(empty);
+            return;
+          }
+
+          var groups = {};
+          var order = [];
+          bookings.forEach(function (b) {
+            var key = b.date || "sem-data";
+            if (!groups[key]) { groups[key] = []; order.push(key); }
+            groups[key].push(b);
+          });
+          order.sort();
+          var todayKey = dateKey(new Date());
+
+          order.forEach(function (key) {
+            var items = groups[key].slice().sort(function (a, b) {
+              return formatTime(a.time) < formatTime(b.time) ? -1 : 1;
+            });
+
+            var active = items.filter(function (b) { return b.status !== "cancelled"; });
+            var dayTotal = 0, hasTotal = false;
+            active.forEach(function (b) { if (b.total !== null) { dayTotal += b.total; hasTotal = true; } });
+
+            var day = el("div", "day");
+            var head = el("div", "day-head");
+            var h2 = el("h2", null);
+            h2.appendChild(document.createTextNode(formatDay(key)));
+            if (key === todayKey) h2.appendChild(el("span", "today-tag", "Hoje"));
+            head.appendChild(h2);
+            var totalTxt = active.length + (active.length === 1 ? " agendamento" : " agendamentos");
+            if (hasTotal) totalTxt += " · " + money.format(dayTotal);
+            var tot = el("div", "day-total");
+            tot.appendChild(document.createTextNode(totalTxt));
+            head.appendChild(tot);
+            day.appendChild(head);
+
+            items.forEach(function (b) { day.appendChild(renderBooking(b)); });
+            panelBody.appendChild(day);
+          });
+        }
+
+        function renderBooking(b) {
+          var card = el("article", "booking" + (b.status === "cancelled" ? " cancelled" : ""));
+
+          var top = el("div", "booking-top");
+          var timeBox = el("div", "booking-time");
+          timeBox.appendChild(el("span", "hour", formatTime(b.time)));
+          if (b.durationMin) {
+            timeBox.appendChild(el("span", "dur", b.durationMin >= 60
+              ? (Math.floor(b.durationMin / 60) + "h" + (b.durationMin % 60 ? " " + (b.durationMin % 60) + "min" : ""))
+              : b.durationMin + " min"));
+          }
+          top.appendChild(timeBox);
+
+          var main = el("div", "booking-main");
+          main.appendChild(el("h3", "booking-name", b.name));
+          if (b.services.length) {
+            main.appendChild(el("p", "booking-services", b.services.map(function (s) { return s.name; }).join("  ·  ")));
+          }
+          var meta = el("p", "booking-meta");
+          if (b.phone) {
+            var ph = el("span");
+            ph.appendChild(document.createTextNode("WhatsApp: "));
+            ph.appendChild(el("span", "value", b.phone));
+            meta.appendChild(ph);
+          }
+          if (b.total !== null) {
+            var tv = el("span");
+            tv.appendChild(document.createTextNode("Valor: "));
+            tv.appendChild(el("span", "value", money.format(b.total)));
+            meta.appendChild(tv);
+          }
+          if (meta.childNodes.length) main.appendChild(meta);
+          top.appendChild(main);
+
+          top.appendChild(el("span", "badge " + b.status, STATUS_LABEL[b.status] || b.status));
+          card.appendChild(top);
+
+          var actions = el("div", "booking-actions");
+          var link = waLink(b.phone);
+          if (link) {
+            var wa = el("a", "btn btn-sm btn-wa", "WhatsApp");
+            wa.href = link;
+            wa.target = "_blank";
+            wa.rel = "noopener";
+            actions.appendChild(wa);
+          }
+          if (b.status !== "cancelled" && b.status !== "completed") {
+            if (b.status !== "confirmed") {
+              actions.appendChild(actionButton(b, "confirm", "btn btn-sm btn-confirm", "Confirmar"));
+            }
+            actions.appendChild(actionButton(b, "complete", "btn btn-sm btn-complete", "Concluir"));
+            actions.appendChild(actionButton(b, "cancel", "btn btn-sm btn-cancel", "Cancelar"));
+          }
+          if (actions.childNodes.length) card.appendChild(actions);
+          return card;
+        }
+
+        function actionButton(b, action, cls, label) {
+          var btn = el("button", cls, label);
+          btn.type = "button";
+          btn.addEventListener("click", function () { runAction(b, action, btn); });
+          return btn;
+        }
+
+        function runAction(b, action, btn) {
+          if (b.id === null || b.id === undefined) {
+            showMsg(panelMsg, "Este agendamento não tem identificação no servidor para atualizar.", "error");
+            return;
+          }
+          var card = btn.closest(".booking");
+          var buttons = card ? card.querySelectorAll("button") : [];
+          buttons.forEach(function (x) { x.disabled = true; });
+          api("/api/bookings/" + encodeURIComponent(b.id) + "/" + action, { method: "POST" })
+            .then(function (res) {
+              if (res.status === 401) { forceLogout("Senha incorreta"); return null; }
+              if (!res.ok) throw new Error("status " + res.status);
+              return loadBookings(true);
+            })
+            .catch(function () {
+              showMsg(panelMsg, "Não foi possível atualizar o agendamento. Verifique a conexão e tente de novo.", "error");
+              buttons.forEach(function (x) { x.disabled = false; });
+            });
+        }
+
+        /* ---------- Fluxo de entrada / saída ---------- */
+        function showLogin() {
+          panelView.classList.add("hidden");
+          loginView.classList.remove("hidden");
+          panelBody.innerHTML = "";
+          hideMsg(panelMsg);
+        }
+        function showPanel() {
+          loginView.classList.add("hidden");
+          panelView.classList.remove("hidden");
+        }
+        function forceLogout(message) {
+          clearPassword();
+          passwordInput.value = "";
+          showLogin();
+          if (message) showMsg(loginMsg, message, "error");
+          passwordInput.focus();
+        }
+
+        function loadBookings(keepMsg) {
+          if (!keepMsg) hideMsg(panelMsg);
+          panelBody.innerHTML = "";
+          panelBody.appendChild(el("div", "loading", "Carregando agendamentos…"));
+          return api("/api/bookings")
+            .then(function (res) {
+              if (res.status === 401) { forceLogout("Senha incorreta"); return null; }
+              if (!res.ok) throw new Error("status " + res.status);
+              return res.json();
+            })
+            .then(function (data) {
+              if (data === null) return;
+              var list = Array.isArray(data) ? data : (data.bookings || data.items || []);
+              renderBookings(list.map(normalize));
+            })
+            .catch(function () {
+              panelBody.innerHTML = "";
+              showMsg(panelMsg, "Não foi possível falar com o servidor agora. Tente novamente em instantes.", "error");
+              var retryWrap = el("div", "empty");
+              retryWrap.appendChild(el("span", "big", "Sem conexão com o servidor"));
+              retryWrap.appendChild(document.createTextNode("Nenhum agendamento foi carregado."));
+              var retryBtn = el("button", "btn btn-ghost", "Tentar de novo");
+              retryBtn.type = "button";
+              retryBtn.style.marginTop = "16px";
+              retryBtn.addEventListener("click", function () { loadBookings(); });
+              retryWrap.appendChild(document.createElement("br"));
+              retryWrap.appendChild(retryBtn);
+              panelBody.appendChild(retryWrap);
+            });
+        }
+
+        loginForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var pw = passwordInput.value.trim();
+          hideMsg(loginMsg);
+          if (!pw) {
+            showMsg(loginMsg, "Digite sua senha para entrar.", "error");
+            passwordInput.focus();
+            return;
+          }
+          savePassword(pw);
+          loginButton.disabled = true;
+          loginButton.textContent = "Entrando…";
+          api("/api/bookings")
+            .then(function (res) {
+              if (res.status === 401) {
+                clearPassword();
+                showMsg(loginMsg, "Senha incorreta", "error");
+                passwordInput.value = "";
+                passwordInput.focus();
+                return null;
+              }
+              if (!res.ok) throw new Error("status " + res.status);
+              return res.json();
+            })
+            .then(function (data) {
+              if (data === null) return;
+              showPanel();
+              var list = Array.isArray(data) ? data : (data.bookings || data.items || []);
+              renderBookings(list.map(normalize));
+            })
+            .catch(function () {
+              showMsg(loginMsg, "Não foi possível falar com o servidor agora. Tente novamente em instantes.", "error");
+            })
+            .finally(function () {
+              loginButton.disabled = false;
+              loginButton.textContent = "Entrar";
+            });
+        });
+
+        refreshButton.addEventListener("click", function () { loadBookings(); });
+
+        logoutButton.addEventListener("click", function () {
+          clearPassword();
+          passwordInput.value = "";
+          hideMsg(loginMsg);
+          showLogin();
+          passwordInput.focus();
+        });
+
+        /* Se já houver senha guardada neste navegador, tenta entrar direto. */
+        if (getPassword()) {
+          showPanel();
+          loadBookings();
+        } else {
+          passwordInput.focus();
+        }
+      })();
+    </script>
+  </body>
+</html>
